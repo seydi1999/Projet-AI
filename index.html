@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+.pricing {
+  width: 300px;
+  max-width: 90%;
+  margin: 20px auto;
+  background-color: #fff;
+  box-shadow: 0 0 10px #ccc;
+  padding: 20px;
+  text-align: center;
+  border-radius: 8px;
+  font-family: Arial, sans-serif;
+}
+
+.title {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.price {
+  font-size: 18px;
+  color: green;
+  margin: 10px 0;
+}
+
+.features {
+  list-style: none;
+  padding-left: 0;
+  margin: 10px 0;
+}
+
+.features li {
+  padding: 4px;
+  border-bottom: 1px solid #eee;
+}
+
+.btn {
+  background: blue;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  margin-top: 10px;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.btn:hover {
+  background: darkblue;
+}
+</style>
+</head>
+<body>
+
+<div id="app"></div>
+
+<script>
+function Carte(titre, prix, features) {
+  const div = document.createElement('div');
+  div.className = 'pricing';
+
+  const h2 = document.createElement('h2');
+  h2.className = 'title';
+  h2.textContent = titre;
+
+  const p = document.createElement('p');
+  p.className = 'price';
+  p.textContent = prix;
+
+  const ul = document.createElement('ul');
+  ul.className = 'features';
+  features.forEach(feature => {
+    const li = document.createElement('li');
+    li.textContent = feature;
+    ul.appendChild(li);
+  });
+
+  const btn = document.createElement('button');
+  btn.className = 'btn';
+  btn.textContent = "Démarrer l'essai";
+  btn.onclick = () => alert(`Vous avez choisi: ${titre}`);
+
+  div.appendChild(h2);
+  div.appendChild(p);
+  div.appendChild(ul);
+  div.appendChild(btn);
+
+  return div;
+}
+
+// Exemple d'utilisation
+const app = document.getElementById('app');
+app.appendChild(Carte("Forfait de base", "9,99 $/mois", ["1 Go de stockage", "Assistance de base", "Toutes les fonctionnalités principales"]));
+app.appendChild(Carte("Forfait Pro", "19,99 $/mois", ["10 Go de stockage", "Assistance premium", "Toutes les fonctionnalités + extras"]));
+</script>
+
+</body>
+</html>
